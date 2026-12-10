@@ -90,9 +90,8 @@ export const siteContent: SiteContent = {
       title: '全局样式',
       items: [
         { label: '色彩', href: '/palette', enLabel: 'Color' },
-        { label: '布局', href: '#' },
         { label: '字体', href: '/typography', enLabel: 'Typography' },
-        { label: '图标', href: '#' },
+        { label: '图标', href: '/icons', enLabel: 'Icon' },
         { label: '间距', href: '/spacing', enLabel: 'Spacing' },
         { label: '圆角与阴影', href: '/shape' },
       ],
@@ -100,8 +99,7 @@ export const siteContent: SiteContent = {
     {
       title: '组件',
       items: [
-        { label: '按钮', href: '/bottom-button', enLabel: 'Button' },
-        { label: '置底按钮', href: '/button-spec', enLabel: 'Bottom Button' },
+        { label: '命令', href: '/bottom-button', enLabel: 'Command' },
         { label: '开关', href: '/switch', enLabel: 'Switch' },
         { label: '列表', href: '/list', enLabel: 'List' },
         { label: 'Toast', href: '/toast', enLabel: 'Toast' },

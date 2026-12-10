@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { colorFooter, colorGroups, colorOverview } from '@/content/colors';
+import { colorGroups, colorOverview } from '@/content/colors';
 
 /** 颜色规范表，1:1 复刻 Figma GEAK NAS DS_Mobile 设计稿 852:2877 */
 export function PaletteSection() {
@@ -19,6 +19,39 @@ export function PaletteSection() {
     } catch {
       // ignore
     }
+  };
+
+  /** 下载颜色变量 CSS，可直接在项目中引用 */
+  const downloadTokens = () => {
+    const lines = [
+      '/* GEAK NAS DS_Mobile · 颜色规范 */',
+      '/* 由颜色规范页导出，引入后可通过 var(--token) 引用 */',
+      '',
+      ':root {',
+    ];
+    colorGroups.forEach((group) => {
+      lines.push(`  /* ${group.index} ${group.title} */`);
+      group.rows.forEach((row) => {
+        const value = row.opacity === '100%' ? row.hex : row.swatchColor;
+        lines.push(`  /* ${row.name} */`);
+        lines.push(`  ${row.token}: ${value};`);
+      });
+      lines.push('');
+    });
+    lines.push('}');
+    lines.push('');
+
+    const blob = new Blob([lines.join('\n')], { type: 'text/css;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'geak-nas-colors.css';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setToast('已下载 geak-nas-colors.css');
+    setTimeout(() => setToast(null), 1500);
   };
 
   return (
@@ -53,29 +86,56 @@ export function PaletteSection() {
           gap: '28px',
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <h1
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: '24px',
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <h1
+              style={{
+                color: '#161C26',
+                fontSize: '36px',
+                lineHeight: '54px',
+                fontWeight: 600,
+                margin: 0,
+              }}
+            >
+              {colorOverview.title}
+            </h1>
+            <p
+              style={{
+                color: '#5D5C61',
+                fontSize: '16px',
+                lineHeight: '24px',
+                fontWeight: 400,
+                margin: 0,
+              }}
+            >
+              {colorOverview.description}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={downloadTokens}
+            className="download-button"
             style={{
-              color: '#161C26',
-              fontSize: '36px',
-              lineHeight: '54px',
-              fontWeight: 700,
-              margin: 0,
+              flexShrink: 0,
+              padding: '10px 20px',
+              color: '#FFFFFF',
+              fontSize: '14px',
+              lineHeight: '21px',
+              fontWeight: 500,
+              border: 'none',
+              borderRadius: '8px',
+              cursor: 'pointer',
             }}
           >
-            {colorOverview.title}
-          </h1>
-          <p
-            style={{
-              color: '#5D5C61',
-              fontSize: '16px',
-              lineHeight: '24px',
-              fontWeight: 400,
-              margin: 0,
-            }}
-          >
-            {colorOverview.description}
-          </p>
+            下载样式代码
+          </button>
         </div>
 
         {/* 分组概览卡片 */}
@@ -254,40 +314,6 @@ export function PaletteSection() {
               </div>
             ))}
           </div>
-        ))}
-      </section>
-
-      {/* 规范说明 */}
-      <section
-        style={{
-          marginTop: '32px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px',
-        }}
-      >
-        <span
-          style={{
-            color: '#181819',
-            fontSize: '16px',
-            lineHeight: '24px',
-            fontWeight: 500,
-          }}
-        >
-          {colorFooter.title}
-        </span>
-        {colorFooter.lines.map((line, i) => (
-          <span
-            key={i}
-            style={{
-              color: '#5D5C61',
-              fontSize: i === 2 ? '12px' : '14px',
-              lineHeight: i === 2 ? '18px' : '21px',
-              fontWeight: 400,
-            }}
-          >
-            {line}
-          </span>
         ))}
       </section>
     </div>

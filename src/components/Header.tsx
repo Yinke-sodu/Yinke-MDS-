@@ -13,9 +13,13 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border-subtle bg-surface">
       <div className="flex h-14 items-center gap-3 px-6">
         <a href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-sm bg-primary text-16 font-semibold text-on-primary">
-            Y
-          </span>
+          <img
+            src="/logo.png"
+            alt={`${siteContent.name} 标识`}
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-sm object-cover"
+          />
           <span className="text-16 font-medium text-fg">
             {siteContent.name}
           </span>

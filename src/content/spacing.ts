@@ -46,8 +46,3 @@ export const spacingRows: SpaceRow[] = [
   { px: 24, multiplier: '6 ×', usage: '大间距，用于重要区块与关键信息的留白' },
   { px: 32, multiplier: '8 ×', usage: '区块间距，用于不同模块与功能区域的分隔' },
 ];
-
-export const spacingFooter = {
-  title: '规范说明',
-  body: '以 4px 为基础单位，优先使用上述六档间距；同类场景保持一致，组内紧凑、组间疏朗。',
-};

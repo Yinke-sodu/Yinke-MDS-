@@ -1,32 +1,133 @@
-import { typographyOverview, typeGroups } from '@/content/typography';
+'use client';
+
+import { useState } from 'react';
+import { typographyOverview, typeGroups, type TypeStyle } from '@/content/typography';
+
+/** 生成单个字体样式的 CSS 规则 */
+function buildStyleRule(style: TypeStyle) {
+  const className = style.name.split('/').pop()?.toLowerCase() ?? style.name;
+  return [
+    `.type-${className} {`,
+    '  font-family: var(--font-sans);',
+    `  font-size: ${style.fontSize}px;`,
+    `  line-height: ${style.lineHeight}px;`,
+    `  font-weight: ${fontWeightValue(style.fontWeight)};`,
+    `  letter-spacing: ${style.letterSpacing === '0%' ? '0' : style.letterSpacing};`,
+    '}',
+  ].join('\n');
+}
+
+/** 生成可直接在项目中引用的字体样式 CSS */
+function buildTypographyCss() {
+  const lines = [
+    '/* Yinke UI system · 字体规范 */',
+    '/* 由字体规范页导出，引入后可直接使用 .type-* 类 */',
+    '',
+    ':root {',
+    '  --font-sans: "MiSans VF", "MiSans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;',
+    '  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;',
+    '  --font-weight-normal: 400;',
+    '  --font-weight-medium: 500;',
+    '  --font-weight-semibold: 600;',
+    '}',
+    '',
+  ];
+
+  typeGroups.forEach((group) => {
+    lines.push(`/* ${group.index} ${group.label} · ${group.englishLabel} */`);
+    group.styles.forEach((style) => {
+      lines.push(buildStyleRule(style));
+      lines.push('');
+    });
+  });
+
+  return lines.join('\n');
+}
+
+const typographyCss = buildTypographyCss();
 
 /** 字体规范表，1:1 复刻 Figma GEAK NAS DS_Mobile 设计稿 */
 export function TypographySection() {
+  const [toast, setToast] = useState<string | null>(null);
+
+  /** 点击样式行复制对应 CSS */
+  const copyStyle = async (style: TypeStyle) => {
+    const className = style.name.split('/').pop()?.toLowerCase() ?? style.name;
+    try {
+      await navigator.clipboard.writeText(buildStyleRule(style));
+      setToast(`已复制 .type-${className}`);
+      setTimeout(() => setToast(null), 1500);
+    } catch {
+      // ignore
+    }
+  };
+
   return (
     <div style={{ padding: '56px 44px 64px', backgroundColor: '#FFFFFF', minHeight: '100vh' }}>
+      {/* 复制成功提示 */}
+      {toast && (
+        <div
+          style={{
+            position: 'fixed',
+            top: '24px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            background: '#181819',
+            color: '#FFFFFF',
+            fontSize: '13px',
+            lineHeight: '20px',
+            padding: '8px 16px',
+            borderRadius: '8px',
+            zIndex: 1000,
+            pointerEvents: 'none',
+          }}
+        >
+          {toast}
+        </div>
+      )}
       {/* 主标题区 */}
-      <div className="mb-8">
-        <h1
+      <div className="mb-8 flex items-start justify-between gap-6">
+        <div>
+          <h1
+            style={{
+              color: 'var(--color-typo-text)',
+              fontSize: '36px',
+              lineHeight: '54px',
+              fontWeight: 600,
+            }}
+          >
+            字体规范表
+          </h1>
+          <p
+            className="mt-2"
+            style={{
+              color: 'var(--color-typo-text-muted)',
+              fontSize: '18px',
+              lineHeight: '27px',
+              fontWeight: 400,
+            }}
+          >
+            {typographyOverview.sourceNote}
+          </p>
+        </div>
+        <a
+          href={`data:text/css;charset=utf-8,${encodeURIComponent(typographyCss)}`}
+          download="yinke-typography.css"
+          className="download-button"
           style={{
-            color: 'var(--color-typo-text)',
-            fontSize: '36px',
-            lineHeight: '54px',
+            flexShrink: 0,
+            padding: '10px 20px',
+            color: '#FFFFFF',
+            fontSize: '14px',
+            lineHeight: '21px',
             fontWeight: 500,
+            borderRadius: '8px',
+            textDecoration: 'none',
+            whiteSpace: 'nowrap',
           }}
         >
-          字体规范表
-        </h1>
-        <p
-          className="mt-2"
-          style={{
-            color: 'var(--color-typo-text-muted)',
-            fontSize: '18px',
-            lineHeight: '27px',
-            fontWeight: 400,
-          }}
-        >
-          {typographyOverview.sourceNote}
-        </p>
+          下载字体代码
+        </a>
       </div>
 
       {/* 概览指标卡片组 — 3 张，间距 16px */}
@@ -103,12 +204,17 @@ export function TypographySection() {
               <div key={style.name}>
                 <div
                   className="grid items-center"
+                  onClick={() => copyStyle(style)}
                   style={{
                     gridTemplateColumns: '420px 220px 140px 120px 1fr',
                     gap: '16px',
                     height: '96px',
                     padding: '0 24px',
+                    cursor: 'pointer',
+                    transition: 'background-color 150ms',
                   }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#F9F9FB')}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
                 >
                   {/* 替代字体预览 — 使用精确字号、行高、字重 */}
                   <span
@@ -144,42 +250,6 @@ export function TypographySection() {
             ))}
           </div>
         ))}
-      </div>
-
-      {/* 规范说明区 */}
-      <div className="mt-12">
-        <p
-          style={{
-            color: 'var(--color-typo-text)',
-            fontSize: '16px',
-            lineHeight: '24px',
-            fontWeight: 500,
-          }}
-        >
-          规范说明
-        </p>
-        <p
-          className="mt-2"
-          style={{
-            color: 'var(--color-typo-text-muted)',
-            fontSize: '14px',
-            lineHeight: '21px',
-            fontWeight: 400,
-          }}
-        >
-          {typographyOverview.sourceNote}
-        </p>
-        <p
-          className="mt-1"
-          style={{
-            color: 'var(--color-typo-text-muted)',
-            fontSize: '14px',
-            lineHeight: '21px',
-            fontWeight: 400,
-          }}
-        >
-          {typographyOverview.previewNote}
-        </p>
       </div>
     </div>
   );

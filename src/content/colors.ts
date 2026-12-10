@@ -13,6 +13,8 @@ export interface ColorRow {
   opacity: string;
   /** 用于色块预览（处理 rgba 情况） */
   swatchColor: string;
+  /** 导出的 CSS 变量名，如 "--color-primary-blue" */
+  token: string;
 }
 
 export interface ColorGroup {
@@ -44,15 +46,15 @@ export const colorGroups: ColorGroup[] = [
       '#ADC9FF', '#C2D7FF', '#D6E4FF', '#EBF2FF',
     ],
     rows: [
-      { name: 'Primary/Blue', hex: '#3379FF', rgb: '51, 121, 255', opacity: '100%', swatchColor: '#3379FF' },
-      { name: 'Primary/Blue 90', hex: '#4786FF', rgb: '71, 134, 255', opacity: '100%', swatchColor: '#4786FF' },
-      { name: 'Primary/Blue 70', hex: '#70A1FF', rgb: '112, 161, 255', opacity: '100%', swatchColor: '#70A1FF' },
-      { name: 'Primary/Blue 60', hex: '#85AFFF', rgb: '133, 175, 255', opacity: '100%', swatchColor: '#85AFFF' },
-      { name: 'Primary/Blue 50', hex: '#99BCFF', rgb: '153, 188, 255', opacity: '100%', swatchColor: '#99BCFF' },
-      { name: 'Primary/Blue 40', hex: '#ADC9FF', rgb: '173, 201, 255', opacity: '100%', swatchColor: '#ADC9FF' },
-      { name: 'Primary/Blue 30', hex: '#C2D7FF', rgb: '194, 215, 255', opacity: '100%', swatchColor: '#C2D7FF' },
-      { name: 'Primary/Blue 20', hex: '#D6E4FF', rgb: '214, 228, 255', opacity: '100%', swatchColor: '#D6E4FF' },
-      { name: 'Primary/Blue 10', hex: '#EBF2FF', rgb: '235, 242, 255', opacity: '100%', swatchColor: '#EBF2FF' },
+      { name: 'Primary/Blue', hex: '#3379FF', rgb: '51, 121, 255', opacity: '100%', swatchColor: '#3379FF', token: '--color-primary-blue' },
+      { name: 'Primary/Blue 90', hex: '#4786FF', rgb: '71, 134, 255', opacity: '100%', swatchColor: '#4786FF', token: '--color-primary-blue-90' },
+      { name: 'Primary/Blue 70', hex: '#70A1FF', rgb: '112, 161, 255', opacity: '100%', swatchColor: '#70A1FF', token: '--color-primary-blue-70' },
+      { name: 'Primary/Blue 60', hex: '#85AFFF', rgb: '133, 175, 255', opacity: '100%', swatchColor: '#85AFFF', token: '--color-primary-blue-60' },
+      { name: 'Primary/Blue 50', hex: '#99BCFF', rgb: '153, 188, 255', opacity: '100%', swatchColor: '#99BCFF', token: '--color-primary-blue-50' },
+      { name: 'Primary/Blue 40', hex: '#ADC9FF', rgb: '173, 201, 255', opacity: '100%', swatchColor: '#ADC9FF', token: '--color-primary-blue-40' },
+      { name: 'Primary/Blue 30', hex: '#C2D7FF', rgb: '194, 215, 255', opacity: '100%', swatchColor: '#C2D7FF', token: '--color-primary-blue-30' },
+      { name: 'Primary/Blue 20', hex: '#D6E4FF', rgb: '214, 228, 255', opacity: '100%', swatchColor: '#D6E4FF', token: '--color-primary-blue-20' },
+      { name: 'Primary/Blue 10', hex: '#EBF2FF', rgb: '235, 242, 255', opacity: '100%', swatchColor: '#EBF2FF', token: '--color-primary-blue-10' },
     ],
   },
   {
@@ -61,9 +63,9 @@ export const colorGroups: ColorGroup[] = [
     countLabel: '3 个样式',
     overviewSwatches: ['#34BEA1', '#F56C6C', '#FAAD14'],
     rows: [
-      { name: 'Functional/Success', hex: '#34BEA1', rgb: '52, 190, 161', opacity: '100%', swatchColor: '#34BEA1' },
-      { name: 'Functional/Error', hex: '#F56C6C', rgb: '245, 108, 108', opacity: '100%', swatchColor: '#F56C6C' },
-      { name: 'Functional/Warning', hex: '#FAAD14', rgb: '250, 173, 20', opacity: '100%', swatchColor: '#FAAD14' },
+      { name: 'Functional/Success', hex: '#34BEA1', rgb: '52, 190, 161', opacity: '100%', swatchColor: '#34BEA1', token: '--color-functional-success' },
+      { name: 'Functional/Error', hex: '#F56C6C', rgb: '245, 108, 108', opacity: '100%', swatchColor: '#F56C6C', token: '--color-functional-error' },
+      { name: 'Functional/Warning', hex: '#FAAD14', rgb: '250, 173, 20', opacity: '100%', swatchColor: '#FAAD14', token: '--color-functional-warning' },
     ],
   },
   {
@@ -75,28 +77,19 @@ export const colorGroups: ColorGroup[] = [
       '#A4A3AA', '#5D5C61', '#181819', '#000000', '#000000',
     ],
     rows: [
-      { name: '背景/主背景（11', hex: '#FFFFFF', rgb: '255, 255, 255', opacity: '100%', swatchColor: '#FFFFFF' },
-      { name: '背景/左侧导航（17', hex: '#F4F4F7', rgb: '244, 244, 247', opacity: '100%', swatchColor: '#F4F4F7' },
-      { name: '背景/Card背景（21', hex: '#E6E6EB', rgb: '230, 230, 235', opacity: '100%', swatchColor: '#E6E6EB' },
-      { name: '背景/Hover背景（26', hex: '#D9D9DD', rgb: '217, 217, 221', opacity: '100%', swatchColor: '#D9D9DD' },
-      { name: '文字/Text-Disabled 禁用（45', hex: '#CFCFD5', rgb: '207, 207, 213', opacity: '100%', swatchColor: '#CFCFD5' },
-      { name: '文字/Text-Tertiary 备注（64', hex: '#A4A3AA', rgb: '164, 163, 170', opacity: '100%', swatchColor: '#A4A3AA' },
-      { name: '文字/Text-Secondary 正文（83', hex: '#5D5C61', rgb: '93, 92, 97', opacity: '100%', swatchColor: '#5D5C61' },
-      { name: '文字/Text-Primary 标题（97', hex: '#181819', rgb: '24, 24, 25', opacity: '100%', swatchColor: '#181819' },
-      { name: '遮罩/Overlay', hex: '#000000', rgb: '0, 0, 0', opacity: '60%', swatchColor: 'rgba(0,0,0,0.6)' },
-      { name: '遮罩/Overlay2', hex: '#000000', rgb: '0, 0, 0', opacity: '30%', swatchColor: 'rgba(0,0,0,0.3)' },
+      { name: '背景/主背景（11', hex: '#FFFFFF', rgb: '255, 255, 255', opacity: '100%', swatchColor: '#FFFFFF', token: '--color-neutral-bg' },
+      { name: '背景/左侧导航（17', hex: '#F4F4F7', rgb: '244, 244, 247', opacity: '100%', swatchColor: '#F4F4F7', token: '--color-neutral-nav' },
+      { name: '背景/Card背景（21', hex: '#E6E6EB', rgb: '230, 230, 235', opacity: '100%', swatchColor: '#E6E6EB', token: '--color-neutral-card' },
+      { name: '背景/Hover背景（26', hex: '#D9D9DD', rgb: '217, 217, 221', opacity: '100%', swatchColor: '#D9D9DD', token: '--color-neutral-hover' },
+      { name: '文字/Text-Disabled 禁用（45', hex: '#CFCFD5', rgb: '207, 207, 213', opacity: '100%', swatchColor: '#CFCFD5', token: '--color-neutral-text-disabled' },
+      { name: '文字/Text-Tertiary 备注（64', hex: '#A4A3AA', rgb: '164, 163, 170', opacity: '100%', swatchColor: '#A4A3AA', token: '--color-neutral-text-tertiary' },
+      { name: '文字/Text-Secondary 正文（83', hex: '#5D5C61', rgb: '93, 92, 97', opacity: '100%', swatchColor: '#5D5C61', token: '--color-neutral-text-secondary' },
+      { name: '文字/Text-Primary 标题（97', hex: '#181819', rgb: '24, 24, 25', opacity: '100%', swatchColor: '#181819', token: '--color-neutral-text-primary' },
+      { name: '遮罩/Overlay', hex: '#000000', rgb: '0, 0, 0', opacity: '60%', swatchColor: 'rgba(0,0,0,0.6)', token: '--color-neutral-overlay' },
+      { name: '遮罩/Overlay2', hex: '#000000', rgb: '0, 0, 0', opacity: '30%', swatchColor: 'rgba(0,0,0,0.3)', token: '--color-neutral-overlay-soft' },
     ],
   },
 ];
-
-export const colorFooter = {
-  title: '规范说明',
-  lines: [
-    '主色与功能色色块保留原颜色样式；中性色色块关联 Design Spec — Variables 的对应变量（GEAK NAS）。',
-    'HEX 与 RGB 按 sRGB 8 位数值展示；RGB 顺序为 R、G、B。Overlay 为 60%，Overlay2 为 30%，其余为 100%。',
-    'Blue 90、Blue 70 等为原样式名称，并非不透明度。分组与色阶仅展示现有样式，不补造缺失档位。',
-  ],
-};
 
 /** 旧版本兼容：供 Hero 等区块引用 */
 

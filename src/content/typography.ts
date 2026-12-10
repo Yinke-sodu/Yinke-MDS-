@@ -60,9 +60,6 @@ export const typographyOverview = {
   styleCount: '10 个样式 / 3 个分组',
   /** 原字重范围 */
   weightRange: 'Regular · Medium · Semibold',
-  /** 替代字体预览说明 */
-  previewNote:
-    '预览保留原字号和行高，但不代表苹方的实际字形与字宽；Caption2 为原有 10px 样式，请留意小字号可读性。',
   /** 参数来源说明 */
   sourceNote:
     '参数来源：GEAK NAS DS_Mobile Figma 文件，字体规范表 · Typography 节点。全部字距 0%、段后距 0 px，无文本装饰。',

@@ -446,13 +446,13 @@ export function ListSection() {
       }}
     >
       {/* 文档标题区 */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <h1
           style={{
             color: '#181819',
             fontSize: 28,
             lineHeight: '40px',
-            fontWeight: 700,
+            fontWeight: 600,
             margin: 0,
           }}
         >

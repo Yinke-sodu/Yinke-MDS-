@@ -258,7 +258,7 @@ export function SwitchSection() {
             color: '#121736',
             fontSize: '32px',
             lineHeight: '44px',
-            fontWeight: 700,
+            fontWeight: 600,
             margin: 0,
           }}
         >

@@ -1,10 +1,28 @@
-import {
-  spacingFooter,
-  spacingOverview,
-  spacingRows,
-} from '@/content/spacing';
+import { spacingOverview, spacingRows } from '@/content/spacing';
 
-/** 间距规范表，1:1 复刻 Figma GEAK NAS DS_Mobile 设计稿 */
+/**
+ * 间距规范表，1:1 复刻 Figma GEAK NAS DS_Mobile 设计稿
+ */
+
+/** 生成可直接在项目中引用的间距 CSS */
+function buildSpacingCss() {
+  const lines = [
+    '/* Yinke UI system · 间距规范 */',
+    '/* 由间距规范页导出，引入后可通过 var(--space-n) 引用 */',
+    '',
+    ':root {',
+  ];
+  spacingRows.forEach((row) => {
+    lines.push(`  /* ${row.multiplier.replace(' ', '')} · ${row.usage} */`);
+    lines.push(`  --space-${row.px / 4}: ${row.px}px;`);
+  });
+  lines.push('}');
+  lines.push('');
+  return lines.join('\n');
+}
+
+const spacingCss = buildSpacingCss();
+
 export function SpacingSection() {
   return (
     <div style={{ padding: '56px 44px 64px', backgroundColor: '#FFFFFF', minHeight: '100vh' }}>
@@ -17,29 +35,56 @@ export function SpacingSection() {
         }}
       >
         {/* 标题与描述 */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <h1
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: '24px',
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <h1
+              style={{
+                color: 'var(--color-spacing-text)',
+                fontSize: '36px',
+                lineHeight: '54px',
+                fontWeight: 600,
+                margin: 0,
+              }}
+            >
+              {spacingOverview.title}
+            </h1>
+            <p
+              style={{
+                color: 'var(--color-spacing-text-muted)',
+                fontSize: '18px',
+                lineHeight: '27px',
+                fontWeight: 400,
+                margin: 0,
+              }}
+            >
+              {spacingOverview.description}
+            </p>
+          </div>
+          <a
+            href={`data:text/css;charset=utf-8,${encodeURIComponent(spacingCss)}`}
+            download="yinke-spacing.css"
+            className="download-button"
             style={{
-              color: 'var(--color-spacing-text)',
-              fontSize: '36px',
-              lineHeight: '54px',
-              fontWeight: 700,
-              margin: 0,
+              flexShrink: 0,
+              padding: '10px 20px',
+              color: '#FFFFFF',
+              fontSize: '14px',
+              lineHeight: '21px',
+              fontWeight: 500,
+              borderRadius: '8px',
+              textDecoration: 'none',
+              whiteSpace: 'nowrap',
             }}
           >
-            {spacingOverview.title}
-          </h1>
-          <p
-            style={{
-              color: 'var(--color-spacing-text-muted)',
-              fontSize: '18px',
-              lineHeight: '27px',
-              fontWeight: 400,
-              margin: 0,
-            }}
-          >
-            {spacingOverview.description}
-          </p>
+            下载间距代码
+          </a>
         </div>
 
         {/* 概览指标卡片 */}
@@ -188,38 +233,6 @@ export function SpacingSection() {
             />
           </div>
         ))}
-      </section>
-
-      {/* 使用说明 */}
-      <section
-        style={{
-          marginTop: '24px',
-          paddingTop: '32px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px',
-        }}
-      >
-        <span
-          style={{
-            color: 'var(--color-spacing-text)',
-            fontSize: '16px',
-            lineHeight: '24px',
-            fontWeight: 500,
-          }}
-        >
-          {spacingFooter.title}
-        </span>
-        <span
-          style={{
-            color: 'var(--color-spacing-text-muted)',
-            fontSize: '14px',
-            lineHeight: '21px',
-            fontWeight: 400,
-          }}
-        >
-          {spacingFooter.body}
-        </span>
       </section>
     </div>
   );

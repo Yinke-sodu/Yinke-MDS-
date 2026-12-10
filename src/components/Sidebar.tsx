@@ -65,9 +65,11 @@ export function Sidebar() {
 
             {/* 分组内导航项 */}
             {isOpen && group.items.length > 0 && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1px' }}>
                 {group.items.map((item) => {
-                  const isActive = pathname === item.href;
+                  // 静态导出开启 trailingSlash，pathname 会带尾斜杠，比较前先归一化
+                  const isActive =
+                    pathname.replace(/\/$/, '') === item.href.replace(/\/$/, '');
                   const isHover = hoverKey === item.href;
                   const showEn = isActive || isHover;
 

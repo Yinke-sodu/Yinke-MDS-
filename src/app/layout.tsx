@@ -14,6 +14,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN">
+      <head>
+        {/* MiSans 可变字体：单一文件覆盖 100–700 字重，未安装时回退系统字体 */}
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/misans@5.0.0/lib/Normal/MiSansVF.min.css"
+        />
+      </head>
       <body className="min-h-screen bg-bg">
         <Header />
         <div className="flex h-[calc(100vh-56px)] overflow-hidden">

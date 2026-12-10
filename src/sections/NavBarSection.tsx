@@ -20,13 +20,13 @@ export function NavBarSection() {
       }}
     >
       {/* 文档概述 */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <h1
           style={{
             color: '#181819',
             fontSize: '36px',
             lineHeight: '54px',
-            fontWeight: 700,
+            fontWeight: 600,
             margin: 0,
           }}
         >

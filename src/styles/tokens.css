@@ -8,8 +8,8 @@
   color-scheme: light;
 
   /* ---------- 字体 ---------- */
-  --font-sans: "PingFang SC", "Noto Sans SC", "MiSans", "Microsoft YaHei",
-    -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "MiSans VF", "MiSans", "PingFang SC", "Noto Sans SC",
+    "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
     monospace;
 

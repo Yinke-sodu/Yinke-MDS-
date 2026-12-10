@@ -40,4 +40,30 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* 按钮规范页：可点击实例的悬浮 / 按下反馈 */
+  .spec-button {
+    cursor: pointer;
+    user-select: none;
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+
+  .spec-button:hover {
+    filter: brightness(0.94);
+  }
+
+  .spec-button:active {
+    filter: brightness(0.88);
+    transform: scale(0.98);
+  }
+
+  /* 代码下载按钮 */
+  .download-button {
+    background-color: #3379FF;
+    transition: background-color 150ms ease;
+  }
+
+  .download-button:hover {
+    background-color: #1F66F0;
+  }
 }
