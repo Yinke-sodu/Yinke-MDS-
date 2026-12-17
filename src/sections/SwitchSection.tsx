@@ -1,7 +1,6 @@
 import {
   switchOverview,
   switchInstances,
-  switchFacts,
   type SwitchState,
 } from '@/content/switch';
 
@@ -282,46 +281,6 @@ export function SwitchSection() {
 
       {/* 标准尺寸表格 */}
       <SwitchTable group="标准尺寸 · 40 × 24" rows={standardRows} />
-
-      {/* 底部共用视觉事实 */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        <p
-          style={{
-            color: '#121736',
-            fontSize: '15px',
-            lineHeight: '24px',
-            fontWeight: 400,
-            margin: 0,
-          }}
-        >
-          {switchFacts.main}
-        </p>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <p
-            style={{
-              color: '#121736',
-              fontSize: '15px',
-              lineHeight: '24px',
-              fontWeight: 400,
-              margin: 0,
-            }}
-          >
-            {switchFacts.sampleScope}
-          </p>
-          <p
-            style={{
-              color: '#5C647A',
-              fontSize: '13px',
-              lineHeight: '20px',
-              fontWeight: 400,
-              margin: 0,
-            }}
-          >
-            {switchFacts.limitation}
-          </p>
-        </div>
-      </div>
     </div>
   );
 }

@@ -73,11 +73,3 @@ export const switchInstances: SwitchInstance[] = [
     sizeLabel: '40 × 24',
   },
 ];
-
-/** 底部共用视觉事实 */
-export const switchFacts = {
-  main: '白色滑块 #FFFFFF；关闭仅轨道图层透明度为 10%，不是整个控件透明；关闭不等于禁用。',
-  sampleScope:
-    '样本仅覆盖开启 / 关闭外观；禁用、加载、悬停、焦点与点击热区未提供，需另行定义。',
-  limitation: '视觉规格不代表交互已实现或无障碍合规。',
-};

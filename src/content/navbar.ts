@@ -20,7 +20,7 @@ export interface NavBarExample {
 }
 
 export const navBarOverview = {
-  title: '导航栏控件规范说明',
+  title: '控件规范说明',
   description: '基于六种选中实例，保留外观与布局差异，汇总共性，供设计复用与实现核对。',
 };
 

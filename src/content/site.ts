@@ -99,7 +99,7 @@ export const siteContent: SiteContent = {
     {
       title: '组件',
       items: [
-        { label: '命令', href: '/bottom-button', enLabel: 'Command' },
+        { label: '按钮', href: '/bottom-button', enLabel: 'Command' },
         { label: '开关', href: '/switch', enLabel: 'Switch' },
         { label: '列表', href: '/list', enLabel: 'List' },
         { label: 'Toast', href: '/toast', enLabel: 'Toast' },

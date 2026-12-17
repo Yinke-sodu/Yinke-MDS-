@@ -5,7 +5,6 @@ import {
   compactInstances,
   singleInstances,
   toggleInstances,
-  layoutRules,
   type ListInstance,
 } from '@/content/list';
 
@@ -591,52 +590,6 @@ export function ListSection() {
             <ToggleRow item={item} />
           </SpecCard>
         ))}
-      </section>
-
-      {/* 05 · 布局规则与使用边界 */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <SectionHeader
-          title="05 · 布局规则与使用边界"
-          subtitle="建议与待确认项独立呈现，视觉样式不等同于已实现的交互行为。"
-        />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {layoutRules.map((rule, i) => (
-            <div
-              key={i}
-              style={{
-                backgroundColor: '#F4F4F7',
-                borderRadius: 20,
-                padding: '20px 24px',
-                display: 'flex',
-                gap: 32,
-              }}
-            >
-              <span
-                style={{
-                  fontSize: 16,
-                  fontWeight: 630,
-                  lineHeight: '24px',
-                  color: '#121736',
-                  width: 240,
-                  flexShrink: 0,
-                }}
-              >
-                {rule.title}
-              </span>
-              <span
-                style={{
-                  fontSize: 14,
-                  fontWeight: 400,
-                  lineHeight: '22px',
-                  color: '#5C647A',
-                  flex: 1,
-                }}
-              >
-                {rule.desc}
-              </span>
-            </div>
-          ))}
-        </div>
       </section>
     </div>
   );

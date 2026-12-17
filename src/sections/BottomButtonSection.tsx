@@ -1,7 +1,3 @@
-'use client';
-
-import { useState } from 'react';
-
 /** 控件说明 · 命令 — 1:1 复刻 Figma 1007:7066 */
 
 type ButtonRow = {
@@ -202,43 +198,6 @@ const buttonRows: ButtonRow[] = [
   },
 ];
 
-type SwitchRow = {
-  title: string;
-  size: string;
-  detail: string;
-  on: boolean;
-};
-
-const smallSwitchRows: SwitchRow[] = [
-  {
-    title: '小尺寸开启外观\nComponent 14',
-    size: '32 × 20',
-    detail: '开启轨道 #3379FF\n滑块在右侧，x = 14',
-    on: true,
-  },
-  {
-    title: '小尺寸关闭外观\nComponent 14',
-    size: '32 × 20',
-    detail: '关闭轨道 #181819 · 轨道图层透明度 10%\n滑块在左侧，x = 2',
-    on: false,
-  },
-];
-
-const standardSwitchRows: SwitchRow[] = [
-  {
-    title: '标准尺寸开启外观\nComponent 15',
-    size: '40 × 24',
-    detail: '开启轨道 #3379FF\n滑块在右侧，x = 18',
-    on: true,
-  },
-  {
-    title: '标准尺寸关闭外观\nComponent 15',
-    size: '40 × 24',
-    detail: '关闭轨道 #181819 · 轨道图层透明度 10%\n滑块在左侧，x = 2',
-    on: false,
-  },
-];
-
 /** 按 Figma 实例还原按钮外观 */
 function SpecButton({ button }: { button: ButtonRow['button'] }) {
   return (
@@ -276,140 +235,6 @@ function SpecButton({ button }: { button: ButtonRow['button'] }) {
       >
         {button.label}
       </span>
-    </div>
-  );
-}
-
-/** 按 Figma 实例还原开关外观；可点击切换，刷新后回到默认状态 */
-function SpecSwitch({ width, height, on }: { width: number; height: number; on: boolean }) {
-  const [checked, setChecked] = useState(on);
-  const knob = height - 4;
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={() => setChecked((prev) => !prev)}
-      style={{
-        position: 'relative',
-        width,
-        height,
-        padding: 0,
-        border: 'none',
-        borderRadius: 999,
-        backgroundColor: checked ? '#3379FF' : 'rgba(24, 24, 25, 0.1)',
-        cursor: 'pointer',
-        transition: 'background-color 150ms ease',
-      }}
-    >
-      <span
-        style={{
-          position: 'absolute',
-          top: 2,
-          left: checked ? width - knob - 2 : 2,
-          width: knob,
-          height: knob,
-          borderRadius: '50%',
-          backgroundColor: '#FFFFFF',
-          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.15)',
-          transition: 'left 150ms ease',
-        }}
-      />
-    </button>
-  );
-}
-
-function SwitchTable({
-  title,
-  rows,
-  width,
-  height,
-}: {
-  title: string;
-  rows: SwitchRow[];
-  width: number;
-  height: number;
-}) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '17px' }}>
-      <div style={{ color: '#121736', fontSize: '18px', lineHeight: '24px', fontWeight: 600 }}>
-        {title}
-      </div>
-      <div style={{ backgroundColor: '#F4F4F7', borderRadius: '16px', overflow: 'hidden' }}>
-        {/* 表头 */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            height: '44px',
-            padding: '0 24px',
-            gap: '20px',
-            color: '#5C647A',
-            fontSize: '16px',
-            lineHeight: '24px',
-            fontWeight: 400,
-          }}
-        >
-          <span style={{ width: '220px', flexShrink: 0 }}>原样示例 · 1:1</span>
-          <span style={{ width: '280px', flexShrink: 0 }}>说明名称 · 来源</span>
-          <span style={{ width: '180px', flexShrink: 0 }}>实际尺寸（px）</span>
-          <span style={{ flex: 1 }}>外观 · 已知状态</span>
-        </div>
-        {/* 数据行 */}
-        {rows.map((row) => (
-          <div
-            key={row.title}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              minHeight: '96px',
-              padding: '0 24px',
-              gap: '20px',
-            }}
-          >
-            <span style={{ width: '220px', flexShrink: 0, display: 'flex' }}>
-              <SpecSwitch width={width} height={height} on={row.on} />
-            </span>
-            <span
-              style={{
-                width: '280px',
-                flexShrink: 0,
-                color: '#000000',
-                fontSize: '16px',
-                lineHeight: '24px',
-                fontWeight: 400,
-                whiteSpace: 'pre-line',
-              }}
-            >
-              {row.title}
-            </span>
-            <span
-              style={{
-                width: '180px',
-                flexShrink: 0,
-                color: '#000000',
-                fontSize: '16px',
-                lineHeight: '24px',
-                fontWeight: 400,
-              }}
-            >
-              {row.size}
-            </span>
-            <span
-              style={{
-                flex: 1,
-                color: '#000000',
-                fontSize: '16px',
-                lineHeight: '24px',
-                fontWeight: 400,
-                whiteSpace: 'pre-line',
-              }}
-            >
-              {row.detail}
-            </span>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
@@ -533,28 +358,6 @@ export function BottomButtonSection() {
 
           {/* 置底按钮 */}
           <BottomButtonSpecBlock />
-
-          {/* 开关 Switch */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <h2
-                style={{
-                  color: '#000000',
-                  fontSize: '32px',
-                  lineHeight: '40px',
-                  fontWeight: 600,
-                  margin: 0,
-                }}
-              >
-                开关 Switch
-              </h2>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
-              <SwitchTable title="小尺寸 · 32 × 20" rows={smallSwitchRows} width={32} height={20} />
-              <SwitchTable title="标准尺寸 · 40 × 24" rows={standardSwitchRows} width={40} height={24} />
-            </div>
-          </div>
         </div>
       </div>
     </div>

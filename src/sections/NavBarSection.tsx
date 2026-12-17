@@ -71,10 +71,12 @@ export function NavBarSection() {
           </span>
           <span
             style={{
+              marginLeft: 'auto',
               color: '#5C647A',
               fontSize: '15px',
               lineHeight: '24px',
-              fontWeight: 300,
+              fontWeight: 330,
+              textAlign: 'right',
             }}
           >
             标尺仅供说明，不属原组件
@@ -116,17 +118,19 @@ export function NavBarSection() {
           </span>
           <span
             style={{
+              marginLeft: 'auto',
               color: '#5C647A',
               fontSize: '15px',
               lineHeight: '24px',
-              fontWeight: 300,
+              fontWeight: 330,
+              textAlign: 'right',
             }}
           >
             现有参数与建议分列
           </span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <RuleCard title="建议 · 布局与可访问性" rules={layoutRules} />
           <RuleCard title="建议 · 行为与状态补齐" rules={stateRules} />
         </div>
@@ -148,8 +152,8 @@ function NavBarCard({ example }: { example: NavBarExample }) {
         gap: '16px',
       }}
     >
-      {/* 示例标题行 */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      {/* 示例标题行：名称在左，尺寸在右 */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span
           style={{
             color: '#121736',
@@ -185,43 +189,82 @@ function NavBarCard({ example }: { example: NavBarExample }) {
         用途：{example.useCase}
       </p>
 
-      {/* 原尺寸示例与标尺 */}
-      <div
-        style={{
-          backgroundColor: '#F4F4F7',
-          padding: '24px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '8px',
-          alignItems: 'center',
-        }}
-      >
+      {/* 原尺寸示例 + 蓝色标尺 */}
+      <div style={{ position: 'relative', height: '136px' }}>
+        {/* 宽度标尺：示例上方 */}
         <div
           style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            width: '100%',
+            position: 'absolute',
+            left: '96px',
+            top: '20px',
+            width: '375px',
+            height: '8px',
+            borderTop: '0.75px solid #3379FF',
+            borderLeft: '0.75px solid #3379FF',
+            borderRight: '0.75px solid #3379FF',
+          }}
+        />
+        <span
+          style={{
+            position: 'absolute',
+            left: '268px',
+            top: 0,
+            width: '26px',
+            textAlign: 'center',
+            color: '#3379FF',
+            fontSize: '15px',
+            lineHeight: '19px',
+            fontWeight: 330,
+          }}
+        >
+          375
+        </span>
+
+        {/* 导航栏原尺寸示例 */}
+        <div style={{ position: 'absolute', left: '96px', top: '40px' }}>
+          <NavBarPreview example={example} />
+        </div>
+
+        {/* 高度标尺：示例右侧 */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '492px',
+            top: '40px',
+            width: '8px',
+            height: `${example.height}px`,
+            borderLeft: '0.75px solid #3379FF',
+            borderTop: '0.75px solid #3379FF',
+            borderBottom: '0.75px solid #3379FF',
+          }}
+        />
+        <span
+          style={{
+            position: 'absolute',
+            left: '508px',
+            top: `${40 + (example.height - 19) / 2}px`,
+            color: '#3379FF',
+            fontSize: '15px',
+            lineHeight: '19px',
+            fontWeight: 330,
+          }}
+        >
+          {example.height}
+        </span>
+
+        <span
+          style={{
+            position: 'absolute',
+            left: '96px',
+            top: '104px',
             color: '#5C647A',
             fontSize: '15px',
             lineHeight: '24px',
             fontWeight: 330,
           }}
         >
-          <span>原尺寸 · 浅底仅供文档展示</span>
-          <span style={{ color: '#3379FF' }}>{example.height}</span>
-        </div>
-        <NavBarPreview example={example} />
-        <div
-          style={{
-            alignSelf: 'flex-start',
-            color: '#3379FF',
-            fontSize: '15px',
-            lineHeight: '18.75px',
-            fontWeight: 330,
-          }}
-        >
-          375
-        </div>
+          原尺寸 · 浅底仅供文档展示
+        </span>
       </div>
 
       {/* 当前设计参数 */}

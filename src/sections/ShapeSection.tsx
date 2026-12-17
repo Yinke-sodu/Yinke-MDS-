@@ -151,6 +151,7 @@ export function ShapeSection() {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '8px',
+                  boxShadow: cssVar(shadow.token),
                 }}
               >
                 <span style={{ color: '#000000', fontSize: '18px', lineHeight: '24px', fontWeight: 600 }}>
