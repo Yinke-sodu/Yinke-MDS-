@@ -1,12 +1,12 @@
 import {
-  layoutRules,
   navBarOverview,
   navBarPairs,
-  stateRules,
+  navBarParams,
+  navBarVariants,
   type NavBarExample,
 } from '@/content/navbar';
 
-/** 导航栏控件规范说明 — 1:1 复刻 Figma 869:8411 */
+/** 导航栏控件规范 — 面向开发：示例 + 参数 */
 export function NavBarSection() {
   return (
     <div
@@ -16,10 +16,10 @@ export function NavBarSection() {
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        gap: '56px',
+        gap: '48px',
       }}
     >
-      {/* 文档概述 */}
+      {/* 标题 */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <h1
           style={{
@@ -46,267 +46,148 @@ export function NavBarSection() {
         <div style={{ height: '1px', backgroundColor: '#E1E5EB', width: '100%' }} />
       </div>
 
-      {/* 01 六种导航栏 — 组件示例与差异参数 */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <span
-            style={{
-              color: '#121736',
-              fontSize: '28px',
-              lineHeight: '35px',
-              fontWeight: 520,
-            }}
-          >
-            01
-          </span>
-          <span
-            style={{
-              color: '#121736',
-              fontSize: '28px',
-              lineHeight: '35px',
-              fontWeight: 520,
-            }}
-          >
-            组件示例与差异参数
-          </span>
-          <span
-            style={{
-              marginLeft: 'auto',
-              color: '#5C647A',
-              fontSize: '15px',
-              lineHeight: '24px',
-              fontWeight: 330,
-              textAlign: 'right',
-            }}
-          >
-            标尺仅供说明，不属原组件
-          </span>
+      {/* 示例 */}
+      <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <h2 style={{ color: '#121736', fontSize: '20px', lineHeight: '26px', fontWeight: 600, margin: 0 }}>
+          示例
+        </h2>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {navBarPairs.map((pair, idx) => (
+            <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              {pair.map((ex) => (
+                <NavBarCard key={ex.key} example={ex} />
+              ))}
+            </div>
+          ))}
         </div>
-
-        {/* 3 组 × 2 卡片 */}
-        {navBarPairs.map((pair, idx) => (
-          <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
-            {pair.map((ex) => (
-              <NavBarCard key={ex.key} example={ex} />
-            ))}
-          </div>
-        ))}
       </section>
 
-      {/* 02 共性与实现约定 */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <span
+      {/* 变体差异 */}
+      <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <h2 style={{ color: '#121736', fontSize: '20px', lineHeight: '26px', fontWeight: 600, margin: 0 }}>
+          变体差异
+        </h2>
+        <div style={{ overflow: 'hidden', border: '1px solid #E5E5EA', borderRadius: '12px' }}>
+          <div
             style={{
-              color: '#121736',
-              fontSize: '28px',
-              lineHeight: '35px',
-              fontWeight: 520,
-            }}
-          >
-            02
-          </span>
-          <span
-            style={{
-              color: '#121736',
-              fontSize: '28px',
-              lineHeight: '35px',
-              fontWeight: 520,
-            }}
-          >
-            共性规则与实现边界
-          </span>
-          <span
-            style={{
-              marginLeft: 'auto',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '24px',
+              height: '40px',
+              padding: '0 20px',
+              backgroundColor: '#F4F4F7',
               color: '#5C647A',
-              fontSize: '15px',
-              lineHeight: '24px',
-              fontWeight: 330,
-              textAlign: 'right',
+              fontSize: '13px',
+              lineHeight: '20px',
             }}
           >
-            现有参数与建议分列
-          </span>
+            <span style={{ width: '180px', flexShrink: 0 }}>变体</span>
+            <span style={{ width: '96px', flexShrink: 0 }}>尺寸</span>
+            <span style={{ width: '170px', flexShrink: 0 }}>左侧</span>
+            <span style={{ width: '170px', flexShrink: 0 }}>右侧</span>
+            <span style={{ flex: 1 }}>用途</span>
+          </div>
+          {navBarVariants.map((row, i) => (
+            <div
+              key={row.name}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '24px',
+                minHeight: '44px',
+                padding: '10px 20px',
+                borderTop: '1px solid #E5E5EA',
+                fontSize: '14px',
+                lineHeight: '20px',
+              }}
+            >
+              <span style={{ width: '180px', flexShrink: 0, color: '#121736', fontWeight: 500 }}>
+                {row.name}
+              </span>
+              <span style={{ width: '96px', flexShrink: 0, color: '#5C647A', fontFamily: 'var(--font-mono)', fontSize: '13px' }}>
+                {row.size}
+              </span>
+              <span style={{ width: '170px', flexShrink: 0, color: '#121736' }}>{row.left}</span>
+              <span style={{ width: '170px', flexShrink: 0, color: '#121736' }}>{row.right}</span>
+              <span style={{ flex: 1, color: '#5C647A' }}>{row.useCase}</span>
+            </div>
+          ))}
         </div>
+      </section>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <RuleCard title="建议 · 布局与可访问性" rules={layoutRules} />
-          <RuleCard title="建议 · 行为与状态补齐" rules={stateRules} />
+      {/* 通用参数 */}
+      <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <h2 style={{ color: '#121736', fontSize: '20px', lineHeight: '26px', fontWeight: 600, margin: 0 }}>
+          通用参数
+        </h2>
+        <div style={{ overflow: 'hidden', border: '1px solid #E5E5EA', borderRadius: '12px' }}>
+          {navBarParams.map((param, i) => (
+            <div
+              key={param.name}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '24px',
+                padding: '12px 20px',
+                borderTop: i === 0 ? 'none' : '1px solid #E5E5EA',
+              }}
+            >
+              <span
+                style={{
+                  width: '160px',
+                  flexShrink: 0,
+                  color: '#5C647A',
+                  fontSize: '13px',
+                  lineHeight: '20px',
+                }}
+              >
+                {param.name}
+              </span>
+              <span style={{ color: '#121736', fontSize: '14px', lineHeight: '20px', fontWeight: 500 }}>
+                {param.value}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
     </div>
   );
 }
 
-/** 单个导航栏示例卡片：灰底 + 标题 + 预览 + 参数 + 建议 */
+/** 单个导航栏示例：名称 + 尺寸 + 1:1 预览 + 用途 */
 function NavBarCard({ example }: { example: NavBarExample }) {
   return (
     <div
       style={{
         backgroundColor: '#F4F4F7',
-        borderRadius: '20px',
-        padding: '24px',
+        borderRadius: '16px',
+        padding: '16px 24px 20px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '16px',
+        gap: '12px',
       }}
     >
-      {/* 示例标题行：名称在左，尺寸在右 */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span
-          style={{
-            color: '#121736',
-            fontSize: '18px',
-            lineHeight: '27px',
-            fontWeight: 330,
-          }}
-        >
+        <span style={{ color: '#121736', fontSize: '14px', lineHeight: '20px', fontWeight: 600 }}>
           {example.title}
         </span>
         <span
           style={{
             color: '#5C647A',
-            fontSize: '15px',
-            lineHeight: '24px',
-            fontWeight: 330,
+            fontSize: '13px',
+            lineHeight: '20px',
+            fontFamily: 'var(--font-mono)',
           }}
         >
           {example.size}
         </span>
       </div>
-
-      {/* 用途 */}
-      <p
-        style={{
-          color: '#5C647A',
-          fontSize: '15px',
-          lineHeight: '24px',
-          fontWeight: 330,
-          margin: 0,
-        }}
-      >
-        用途：{example.useCase}
-      </p>
-
-      {/* 原尺寸示例 + 蓝色标尺 */}
-      <div style={{ position: 'relative', height: '136px' }}>
-        {/* 宽度标尺：示例上方 */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '96px',
-            top: '20px',
-            width: '375px',
-            height: '8px',
-            borderTop: '0.75px solid #3379FF',
-            borderLeft: '0.75px solid #3379FF',
-            borderRight: '0.75px solid #3379FF',
-          }}
-        />
-        <span
-          style={{
-            position: 'absolute',
-            left: '268px',
-            top: 0,
-            width: '26px',
-            textAlign: 'center',
-            color: '#3379FF',
-            fontSize: '15px',
-            lineHeight: '19px',
-            fontWeight: 330,
-          }}
-        >
-          375
-        </span>
-
-        {/* 导航栏原尺寸示例 */}
-        <div style={{ position: 'absolute', left: '96px', top: '40px' }}>
-          <NavBarPreview example={example} />
-        </div>
-
-        {/* 高度标尺：示例右侧 */}
-        <div
-          style={{
-            position: 'absolute',
-            left: '492px',
-            top: '40px',
-            width: '8px',
-            height: `${example.height}px`,
-            borderLeft: '0.75px solid #3379FF',
-            borderTop: '0.75px solid #3379FF',
-            borderBottom: '0.75px solid #3379FF',
-          }}
-        />
-        <span
-          style={{
-            position: 'absolute',
-            left: '508px',
-            top: `${40 + (example.height - 19) / 2}px`,
-            color: '#3379FF',
-            fontSize: '15px',
-            lineHeight: '19px',
-            fontWeight: 330,
-          }}
-        >
-          {example.height}
-        </span>
-
-        <span
-          style={{
-            position: 'absolute',
-            left: '96px',
-            top: '104px',
-            color: '#5C647A',
-            fontSize: '15px',
-            lineHeight: '24px',
-            fontWeight: 330,
-          }}
-        >
-          原尺寸 · 浅底仅供文档展示
-        </span>
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <NavBarPreview example={example} />
       </div>
-
-      {/* 当前设计参数 */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <span
-          style={{
-            color: '#121736',
-            fontSize: '18px',
-            lineHeight: '27px',
-            fontWeight: 330,
-          }}
-        >
-          当前设计参数
-        </span>
-        <pre
-          style={{
-            color: '#121736',
-            fontSize: '15px',
-            lineHeight: '24px',
-            fontWeight: 330,
-            margin: 0,
-            fontFamily: 'inherit',
-            whiteSpace: 'pre-wrap',
-          }}
-        >
-          {example.params}
-        </pre>
-      </div>
-
-      {/* 使用建议 */}
-      <div style={{ paddingTop: '8px', display: 'flex', flexDirection: 'column' }}>
-        <span
-          style={{
-            color: '#3379FF',
-            fontSize: '15px',
-            lineHeight: '24px',
-            fontWeight: 330,
-          }}
-        >
-          {example.suggestion}
-        </span>
-      </div>
+      <span style={{ color: '#5C647A', fontSize: '13px', lineHeight: '20px' }}>
+        {example.useCase}
+      </span>
     </div>
   );
 }
@@ -498,46 +379,6 @@ function RightAction({ action }: { action?: NavBarExample['rightAction'] }) {
     default:
       return null;
   }
-}
-
-function RuleCard({ title, rules }: { title: string; rules: string[] }) {
-  return (
-    <div
-      style={{
-        backgroundColor: '#F4F4F7',
-        borderRadius: '20px',
-        padding: '24px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '12px',
-      }}
-    >
-      <span
-        style={{
-          color: '#181819',
-          fontSize: '18px',
-          lineHeight: '27px',
-          fontWeight: 330,
-        }}
-      >
-        {title}
-      </span>
-      {rules.map((r, i) => (
-        <p
-          key={i}
-          style={{
-            color: '#181819',
-            fontSize: '15px',
-            lineHeight: '24px',
-            fontWeight: 330,
-            margin: 0,
-          }}
-        >
-          {r}
-        </p>
-      ))}
-    </div>
-  );
 }
 
 /* ===== 图标：全部用内联 SVG，严格 1.5 线宽 ===== */
